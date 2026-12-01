@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+@source './app';
+@source './src/ui/kit';
+@source './src/features';
+
+/* Porcelana · capa semántica. Valores idénticos a src/ui/tokens.ts (test de paridad). */
+@theme {
+  --color-*: initial;
+  --spacing: 4px;
+
+  --color-canvas: #F2F5F6;            /* slate-25 */
+  --color-raised: #FFFFFF;            /* slate-0 */
+  --color-sunken: #E8EDF0;            /* slate-100 */
+  --color-scrim: #141B2066;           /* slate-900 @40% */
+  --color-ink: #141B20;               /* slate-900 */
+  --color-ink-secondary: #46535C;     /* slate-700 */
+  --color-ink-muted: #5E6B74;         /* slate-600 */
+  --color-ink-placeholder: #6B7880;   /* slate-500 */
+  --color-ink-inverse: #FFFFFF;       /* slate-0 */
+  --color-line: #D3DBE0;              /* slate-200 */
+  --color-line-strong: #7F8C95;       /* slate-400 */
+  --color-focus: #0D6B63;             /* pine-600 */
+  --color-brand: #0D6B63;             /* pine-600 */
+  --color-brand-pressed: #0A5A54;     /* pine-700 */
+  --color-brand-ink: #0A5A54;         /* pine-700 */
+  --color-brand-soft: #E2F1EE;        /* pine-50 */
+  --color-danger: #B3243F;            /* crimson-600 */
+  --color-danger-pressed: #8F1C33;    /* crimson-800 */
+  --color-danger-ink: #9E1F37;        /* crimson-700 */
+  --color-danger-soft: #FBE8EC;       /* crimson-50 */
+  --color-clinical-observation: #B26A00;
+  --color-clinical-observation-ink: #7A4B00;
+  --color-clinical-observation-soft: #FDF1DA;
+  --color-clinical-treatment: #2E63D6;
+  --color-clinical-treatment-ink: #1D4FB0;
+  --color-clinical-treatment-soft: #E7EEFC;
+  --color-clinical-priority: #C2410C;
+  --color-clinical-priority-ink: #9A3412;
+  --color-clinical-priority-soft: #FDE9DF;
+  --color-clinical-missing: #46535C;
+  --color-clinical-missing-soft: #EDF0F2;
+  --color-budget: #6A47C2;
+  --color-budget-ink: #4F329A;
+  --color-budget-soft: #EFEAFB;
+
+  --radius-control: 12px;
+  --radius-container: 16px;
+  --radius-sheet: 24px;
+
+  --font-regular: 'Inter_400Regular';
+  --font-medium: 'Inter_500Medium';
+  --font-semibold: 'Inter_600SemiBold';
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #E2F1EE; color: #141B20; }
+  input, textarea { caret-color: #0D6B63; font-size: 16px; }
+  :focus-visible { outline: 2px solid #0D6B63; outline-offset: 2px; }
+  button, a, [role='button'] { touch-action: manipulation; }
+}

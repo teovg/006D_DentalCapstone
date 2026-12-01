@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+tmp/
+__pycache__/
+coverage/
+.env
+.env*.local
+supabase/.temp/
+
+# Expo & web builds
+.expo/
+dist/
+dist-demo*/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+/ios
+/android
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS / OS
+.DS_Store
+*.pem
+
+# typescript
+*.tsbuildinfo
+
+# Local documentation
+/docs/

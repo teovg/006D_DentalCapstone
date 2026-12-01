@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+FROM node:22-alpine
+WORKDIR /app
+
+COPY services/education ./services/education
+
+ENV NODE_ENV=production
+ENV DENTALTRACK_EDUCATION_HOST=0.0.0.0
+ENV DENTALTRACK_EDUCATION_PORT=8130
+ENV DENTALTRACK_EDUCATION_PROVIDER=medlineplus
+
+EXPOSE 8130
+HEALTHCHECK --interval=20s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:8130/health >/dev/null 2>&1 || exit 1
+
+CMD ["node", "services/education/server.mjs"]

@@ -1,0 +1,60 @@
+services:
+  # 1. Aplicacion Web DentalTrack (Expo Router + Porcelana, sirve en :8115)
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        EXPO_PUBLIC_SUPABASE_URL: ${EXPO_PUBLIC_SUPABASE_URL:-}
+        EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+    container_name: dentaltrack-web
+    ports:
+      - "8115:8115"
+    environment:
+      DENTALTRACK_WEB_HOST: "0.0.0.0"
+      DENTALTRACK_WEB_PORT: "8115"
+    restart: unless-stopped
+    networks:
+      - dentaltrack-net
+
+  # 2. Servicio OCR local (RapidOCR ONNXRuntime + respaldo Tesseract.js espanol, :8124)
+  ocr:
+    build:
+      context: .
+      dockerfile: Dockerfile.ocr
+    container_name: dentaltrack-ocr
+    ports:
+      - "8124:8124"
+    environment:
+      DENTALTRACK_OCR_HOST: "0.0.0.0"
+      DENTALTRACK_OCR_PORT: "8124"
+      DENTALTRACK_OCR_ENGINE: "rapidocr"
+      DENTALTRACK_OCR_PYTHON: "python3"
+    restart: unless-stopped
+    networks:
+      - dentaltrack-net
+
+  # 3. Servicio de explicaciones contextuales C02 (MedlinePlus NIH espanol, 0 API keys, :8130)
+  education:
+    build:
+      context: .
+      dockerfile: Dockerfile.education
+    container_name: dentaltrack-education
+    ports:
+      - "8130:8130"
+    env_file:
+      - path: .env
+        required: false
+      - path: .env.education.local
+        required: false
+    environment:
+      DENTALTRACK_EDUCATION_HOST: "0.0.0.0"
+      DENTALTRACK_EDUCATION_PORT: "8130"
+      DENTALTRACK_EDUCATION_PROVIDER: ${DENTALTRACK_EDUCATION_PROVIDER:-medlineplus}
+    restart: unless-stopped
+    networks:
+      - dentaltrack-net
+
+networks:
+  dentaltrack-net:
+    driver: bridge
